@@ -21,15 +21,15 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
   - A missing env var fails startup with a clear Zod error message.
   - CI steps (`lint`, `typecheck`, `test`, `build`) pass locally.
 
-## Module 2: Database
+## Module 2: Database ✅ (Completed)
 
 - **Dependencies**: Module 1
 - **Tasks**:
-  - Configure Drizzle ORM + PostgreSQL client (`src/db/`).
-  - Define schema for Better Auth tables (`users`, `sessions`, `accounts`, `verifications`, `organizations`, `members`, `invitations`, `two_factors`, `passkeys`) and app tables (`billing_customers`, `subscriptions`, `webhook_events`, `usage_records`, `entitlement_overrides`, `api_keys`, `outgoing_webhooks`, `projects`, `audit_logs`, `notifications`, `job_outbox`, `rate_limits`).
-  - Enforce UUIDs, timestamps, explicit FK delete behaviors, unique constraints, and indexes on every `organizationId` column.
-  - Create tenant-scoped data access helpers (`withTenant(organizationId, ...)`) so tenant queries cannot omit `organizationId`.
-  - Generate committed SQL migrations, idempotent seed script (2 organizations, all roles), and local-only reset script.
+  - [x] Configure Drizzle ORM + PostgreSQL client (`src/db/`).
+  - [x] Define schema for Better Auth tables (`users`, `sessions`, `accounts`, `verifications`, `organizations`, `members`, `invitations`, `two_factors`, `passkeys`) and app tables (`billing_customers`, `subscriptions`, `webhook_events`, `usage_records`, `entitlement_overrides`, `api_keys`, `outgoing_webhooks`, `projects`, `audit_logs`, `notifications`, `job_outbox`, `rate_limits`).
+  - [x] Enforce UUIDs, timestamps, explicit FK delete behaviors, unique constraints, and indexes on every `organizationId` column.
+  - [x] Create tenant-scoped data access helpers (`createTenantDb`, `withTenantFilter`) so tenant queries cannot omit `organizationId`.
+  - [x] Generate committed SQL migrations, idempotent seed script (2 organizations, all roles), and local-only reset script.
 - **Acceptance Criteria**:
   - Migrations apply cleanly to an empty database.
   - Seed script runs twice without errors.

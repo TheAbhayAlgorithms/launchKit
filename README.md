@@ -22,7 +22,14 @@ Production-grade multi-tenant SaaS starter built with Next.js 16.5 (App Router, 
    docker compose up -d
    ```
 
-4. **Run the development server**:
+4. **Apply database migrations and seed**:
+
+   ```bash
+   pnpm db:migrate
+   pnpm db:seed
+   ```
+
+5. **Run the development server**:
    ```bash
    pnpm dev
    ```
@@ -35,6 +42,10 @@ Production-grade multi-tenant SaaS starter built with Next.js 16.5 (App Router, 
 - `pnpm typecheck` — Run TypeScript compiler check
 - `pnpm test` — Run Vitest unit/integration tests
 - `pnpm format:check` — Check Prettier formatting
+- `pnpm db:generate` — Generate Drizzle SQL migrations
+- `pnpm db:migrate` — Apply Drizzle SQL migrations
+- `pnpm db:seed` — Run idempotent local seed (2 organizations, all roles)
+- `pnpm db:reset` — Truncate all tables (local dev/test only)
 
 ## Documentation
 
