@@ -8,6 +8,13 @@
       "when": 1796314230676,
       "tag": "0000_gray_sersi",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796315225455,
+      "tag": "0001_majestic_beast",
+      "breakpoints": true
     }
   ]
 }
