@@ -36,5 +36,6 @@ jobs:
         env:
           NODE_ENV: production
           NEXT_PUBLIC_APP_URL: http://localhost:3000
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/launchkit
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5434/launchkit
+          BETTER_AUTH_SECRET: ci-build-placeholder-secret-at-least-32-chars
         run: pnpm build

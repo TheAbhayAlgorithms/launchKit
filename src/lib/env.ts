@@ -12,8 +12,25 @@ const serverEnvSchema = z.object({
     .string()
     .min(
       1,
-      "DATABASE_URL is required (e.g. postgresql://postgres:postgres@localhost:5432/launchkit)"
+      "DATABASE_URL is required (e.g. postgresql://postgres:postgres@localhost:5434/launchkit)"
     ),
+  BETTER_AUTH_SECRET: z
+    .string()
+    .min(
+      32,
+      "BETTER_AUTH_SECRET must be at least 32 characters (generate with: openssl rand -base64 32)"
+    ),
+  BETTER_AUTH_URL: z
+    .string()
+    .url({
+      message:
+        "BETTER_AUTH_URL must be a valid URL (e.g. http://localhost:3000)",
+    })
+    .optional(),
+  GOOGLE_CLIENT_ID: z.string().optional(),
+  GOOGLE_CLIENT_SECRET: z.string().optional(),
+  GITHUB_CLIENT_ID: z.string().optional(),
+  GITHUB_CLIENT_SECRET: z.string().optional(),
   LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
 });
 
