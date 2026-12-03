@@ -85,7 +85,7 @@ function createAuth() {
     user: {
       changeEmail: {
         enabled: true,
-        async sendChangeEmailVerification({ user, newEmail, url }) {
+        async sendChangeEmailConfirmation({ user, newEmail, url }) {
           await sendEmail({
             to: newEmail,
             subject: "Confirm your new LaunchKit email",
