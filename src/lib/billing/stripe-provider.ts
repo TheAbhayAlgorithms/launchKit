@@ -5,6 +5,9 @@ import type {
   CreateCheckoutInput,
   CreatePortalInput,
   EnsureCustomerInput,
+  ProrationPreviewInput,
+  ProrationPreviewResult,
+  ProviderInvoiceSummary,
   ProviderSubscriptionSnapshot,
   UpdateSubscriptionInput,
   VerifiedWebhookEvent,
@@ -111,6 +114,36 @@ export class StripeBillingProvider implements BillingProvider {
     return { url: session.url };
   }
 
+  async previewProration(
+    input: ProrationPreviewInput
+  ): Promise<ProrationPreviewResult> {
+    const existing = await this.stripe.subscriptions.retrieve(
+      input.providerSubscriptionId
+    );
+    const itemId = existing.items.data[0]?.id;
+    if (!itemId) {
+      throw new Error("Subscription has no line item to preview");
+    }
+
+    const prorationDateEpoch = Math.floor(Date.now() / 1000);
+    const preview = await this.stripe.invoices.createPreview({
+      customer: input.customerId,
+      subscription: input.providerSubscriptionId,
+      subscription_details: {
+        items: [
+          { id: itemId, price: input.newPriceId, quantity: input.quantity },
+        ],
+        proration_date: prorationDateEpoch,
+      },
+    });
+
+    return {
+      amountDueMinor: preview.amount_due,
+      currency: preview.currency,
+      prorationDate: new Date(prorationDateEpoch * 1000),
+    };
+  }
+
   async updateSubscription(
     input: UpdateSubscriptionInput
   ): Promise<ProviderSubscriptionSnapshot> {
@@ -126,6 +159,29 @@ export class StripeBillingProvider implements BillingProvider {
       input.providerSubscriptionId,
       {
         items: [{ id: itemId, price: input.priceId, quantity: input.quantity }],
+        proration_behavior: "create_prorations",
+      }
+    );
+
+    return toSnapshot(updated);
+  }
+
+  async updateSeats(
+    providerSubscriptionId: string,
+    quantity: number
+  ): Promise<ProviderSubscriptionSnapshot> {
+    const existing = await this.stripe.subscriptions.retrieve(
+      providerSubscriptionId
+    );
+    const itemId = existing.items.data[0]?.id;
+    if (!itemId) {
+      throw new Error("Subscription has no line item for seat sync");
+    }
+
+    const updated = await this.stripe.subscriptions.update(
+      providerSubscriptionId,
+      {
+        items: [{ id: itemId, quantity }],
         proration_behavior: "create_prorations",
       }
     );
@@ -150,6 +206,16 @@ export class StripeBillingProvider implements BillingProvider {
     return toSnapshot(canceled);
   }
 
+  async resumeSubscription(
+    providerSubscriptionId: string
+  ): Promise<ProviderSubscriptionSnapshot> {
+    const updated = await this.stripe.subscriptions.update(
+      providerSubscriptionId,
+      { cancel_at_period_end: false }
+    );
+    return toSnapshot(updated);
+  }
+
   async fetchSubscription(
     providerSubscriptionId: string
   ): Promise<ProviderSubscriptionSnapshot> {
@@ -157,6 +223,23 @@ export class StripeBillingProvider implements BillingProvider {
       providerSubscriptionId
     );
     return toSnapshot(sub);
+  }
+
+  async listInvoices(customerId: string): Promise<ProviderInvoiceSummary[]> {
+    const res = await this.stripe.invoices.list({
+      customer: customerId,
+      limit: 12,
+    });
+
+    return res.data.map((inv) => ({
+      id: inv.id,
+      number: inv.number,
+      status: inv.status,
+      amountPaidMinor: inv.amount_paid,
+      currency: inv.currency,
+      createdAt: new Date(inv.created * 1000),
+      hostedInvoiceUrl: inv.hosted_invoice_url ?? null,
+    }));
   }
 
   verifyWebhook(rawBody: string, signature: string): VerifiedWebhookEvent {

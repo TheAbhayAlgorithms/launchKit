@@ -5,3 +5,7 @@ export const startCheckoutSchema = z.object({
   planKey: z.enum(["pro", "business"]),
   interval: z.enum(["month", "year"]),
 });
+
+export const orgBillingActionSchema = z.object({
+  organizationId: z.string().uuid(),
+});

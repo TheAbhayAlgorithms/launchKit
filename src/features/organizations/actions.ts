@@ -17,6 +17,10 @@ import { sendEmail } from "@/lib/email";
 import { getEnv } from "@/lib/env";
 import { requireOrgMembership, requirePermission } from "@/lib/org-guards";
 import {
+  cancelOrganizationSubscriptionBeforeDelete,
+  syncOrganizationSeats,
+} from "@/features/billing/seat-sync";
+import {
   changeMemberRoleSchema,
   createOrganizationSchema,
   deleteOrganizationSchema,
@@ -408,6 +412,8 @@ export async function respondToInvitationAction(
     metadata: { role: inv.role, invitationId: inv.id },
   });
 
+  await syncOrganizationSeats(inv.organizationId);
+
   return { ok: true, data: { orgSlug: inv.orgSlug } };
 }
 
@@ -566,6 +572,8 @@ export async function removeMemberAction(
     targetId: target.userId,
   });
 
+  await syncOrganizationSeats(ctx.organization.id);
+
   if (isSelfLeave) {
     redirect("/app");
   }
@@ -648,6 +656,8 @@ export async function deleteOrganizationAction(
   }
 
   const db = getDb();
+
+  await cancelOrganizationSubscriptionBeforeDelete(ctx.organization.id);
 
   await writeAudit({
     organizationId: ctx.organization.id,
