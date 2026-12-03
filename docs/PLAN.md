@@ -88,16 +88,16 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
 - **Acceptance Criteria**:
   - Tests cover bad signature, duplicate event, out-of-order delivery, and handler failure.
 
-## Module 7: Billing Management
+## Module 7: Billing Management ✅ (Completed)
 
 - **Dependencies**: Module 6
 - **Tasks**:
-  - Build `/app/[orgSlug]/billing` showing plan, status, renewal date, seats used, trial countdown, and invoice list.
-  - Implement upgrade, downgrade, and interval switch with proration preview before confirming.
-  - Implement cancel at period end, resume, and Customer Portal link (payment methods, tax IDs, invoices).
-  - Sync seat count automatically when members join or leave.
-  - Implement past-due banner, grace period countdown, and restricted access state (never delete data).
-  - Enforce edge cases: block downgrade below current seats/usage with clear explanation; cancel subscription before deleting an organization.
+  - [x] Build `/app/[orgSlug]/billing` showing plan, status, renewal date, seats used, trial countdown, and invoice list.
+  - [x] Implement upgrade, downgrade, and interval switch with proration preview before confirming (`previewPlanChangeAction`, `changePlanAction`).
+  - [x] Implement cancel at period end, resume, and Customer Portal link (payment methods, tax IDs, invoices).
+  - [x] Sync seat count automatically when members join or leave (`syncOrganizationSeats`).
+  - [x] Implement past-due banner, grace period countdown, and restricted access state (never delete data).
+  - [x] Enforce edge cases: block downgrade below current seats/usage with clear explanation; cancel subscription before deleting an organization.
 - **Acceptance Criteria**:
   - Upgrade, downgrade, cancel, resume, and failed payment are verified with Stripe test cards and test clocks.
 

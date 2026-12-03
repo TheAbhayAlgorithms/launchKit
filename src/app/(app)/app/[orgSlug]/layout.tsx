@@ -1,5 +1,8 @@
 import * as React from "react";
 import Link from "next/link";
+import { eq } from "drizzle-orm";
+import { getDb } from "@/db";
+import { subscriptions } from "@/db/schema";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +23,20 @@ export default async function OrgWorkspaceLayout({
     getOrgBySlugForUser(orgSlug),
     listUserOrganizations(),
   ]);
+
+  const db = getDb();
+  const [sub] = await db
+    .select({
+      status: subscriptions.status,
+      gracePeriodEnd: subscriptions.gracePeriodEnd,
+    })
+    .from(subscriptions)
+    .where(eq(subscriptions.organizationId, ctx.organization.id))
+    .limit(1);
+
+  const isPastDue = sub?.status === "past_due";
+  const graceExpired =
+    isPastDue && sub.gracePeriodEnd && sub.gracePeriodEnd <= new Date();
 
   const base = `/app/${ctx.organization.slug}`;
 
@@ -73,6 +90,20 @@ export default async function OrgWorkspaceLayout({
           </nav>
         </div>
       </header>
+
+      {isPastDue ? (
+        <div
+          role="alert"
+          className="border-destructive/40 bg-destructive/10 text-destructive border-b px-4 py-2.5 text-center text-sm"
+        >
+          {graceExpired
+            ? "Payment past due and grace period has expired. Workspace access is restricted until payment is updated (your data is preserved)."
+            : `Payment past due. Update your payment method${sub.gracePeriodEnd ? ` before ${sub.gracePeriodEnd.toLocaleDateString()}` : ""} to avoid restricted access.`}{" "}
+          <Link href={`${base}/billing`} className="font-semibold underline">
+            Update billing
+          </Link>
+        </div>
+      ) : null}
 
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">{children}</main>
     </div>
