@@ -54,6 +54,11 @@ export default async function OrgWorkspaceLayout({
                 Team
               </Button>
             </Link>
+            <Link href={`${base}/billing`}>
+              <Button type="button" variant="ghost" size="sm">
+                Billing
+              </Button>
+            </Link>
             <Link href={`${base}/settings`}>
               <Button type="button" variant="ghost" size="sm">
                 Settings

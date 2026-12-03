@@ -31,6 +31,21 @@ const serverEnvSchema = z.object({
   GOOGLE_CLIENT_SECRET: z.string().optional(),
   GITHUB_CLIENT_ID: z.string().optional(),
   GITHUB_CLIENT_SECRET: z.string().optional(),
+  STRIPE_SECRET_KEY: z
+    .string()
+    .refine(
+      (val) =>
+        !val ||
+        val.startsWith("sk_test_") ||
+        process.env.NODE_ENV === "production",
+      "STRIPE_SECRET_KEY must be a test-mode key (sk_test_...) in non-production environments"
+    )
+    .optional(),
+  STRIPE_WEBHOOK_SECRET: z.string().optional(),
+  STRIPE_PRO_MONTHLY_PRICE_ID: z.string().optional(),
+  STRIPE_PRO_YEARLY_PRICE_ID: z.string().optional(),
+  STRIPE_BUSINESS_MONTHLY_PRICE_ID: z.string().optional(),
+  STRIPE_BUSINESS_YEARLY_PRICE_ID: z.string().optional(),
   LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
 });
 
