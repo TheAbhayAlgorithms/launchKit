@@ -150,6 +150,24 @@ export function resolvePlanPriceId(
 }
 
 /**
+ * Reverse-maps a provider price ID back to a planKey and billing interval.
+ */
+export function resolvePlanFromPriceId(
+  priceId: string,
+  env: Record<string, string | undefined> = process.env
+): { planKey: Exclude<PlanKey, "free">; interval: BillingInterval } | null {
+  for (const planKey of ["pro", "business"] as const) {
+    for (const interval of ["month", "year"] as const) {
+      const envKey = PLAN_CATALOG[planKey].priceIdEnvKeys[interval];
+      if (envKey && env[envKey] === priceId) {
+        return { planKey, interval };
+      }
+    }
+  }
+  return null;
+}
+
+/**
  * Formats an integer minor-unit amount (e.g. 1500, "usd") for display.
  */
 export function formatMinorCurrency(

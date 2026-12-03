@@ -75,16 +75,16 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
 - **Acceptance Criteria**:
   - Test checkout works end-to-end; duplicate clicks do not create duplicate subscriptions.
 
-## Module 6: Webhooks
+## Module 6: Webhooks ✅ (Completed)
 
 - **Dependencies**: Module 5
 - **Tasks**:
-  - Build `/api/webhooks/billing` verifying Stripe signature against raw body.
-  - Store `provider_event_id` in `webhook_events` for idempotent once-only processing.
-  - Handle `checkout.session.completed`, `customer.subscription.created/updated/deleted`, `customer.subscription.trial_will_end`, `invoice.paid`, `invoice.payment_failed`, refunds, and disputes.
-  - Fetch authoritative object from Stripe rather than trusting event order; upsert in retry-safe transactions.
-  - Expose failed events to platform admins for replay; build `/api/cron/reconcile` drift-repair job.
-  - Document local forwarding with Stripe CLI.
+  - [x] Build `/api/webhooks/billing` verifying Stripe signature against raw body.
+  - [x] Store `provider_event_id` in `webhook_events` for idempotent once-only processing.
+  - [x] Handle `checkout.session.completed`, `customer.subscription.created/updated/deleted`, `customer.subscription.trial_will_end`, `invoice.paid`, `invoice.payment_failed`, refunds, and disputes.
+  - [x] Fetch authoritative object from Stripe rather than trusting event order; upsert in retry-safe transactions.
+  - [x] Support failed event inspection & replay (`replayWebhookEvent`) and build `/api/cron/reconcile` drift-repair job.
+  - [x] Document local forwarding with Stripe CLI in `README.md`.
 - **Acceptance Criteria**:
   - Tests cover bad signature, duplicate event, out-of-order delivery, and handler failure.
 

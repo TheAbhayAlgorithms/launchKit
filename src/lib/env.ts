@@ -46,6 +46,7 @@ const serverEnvSchema = z.object({
   STRIPE_PRO_YEARLY_PRICE_ID: z.string().optional(),
   STRIPE_BUSINESS_MONTHLY_PRICE_ID: z.string().optional(),
   STRIPE_BUSINESS_YEARLY_PRICE_ID: z.string().optional(),
+  CRON_SECRET: z.string().optional(),
   LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
 });
 

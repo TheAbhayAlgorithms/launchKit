@@ -46,6 +46,17 @@ Production-grade multi-tenant SaaS starter built with Next.js 16.5 (App Router, 
 - `pnpm db:migrate` — Apply Drizzle SQL migrations
 - `pnpm db:seed` — Run idempotent local seed (2 organizations, all roles)
 - `pnpm db:reset` — Truncate all tables (local dev/test only)
+- `pnpm billing:seed` — Idempotently create Stripe test products and prices
+
+## Local Stripe Webhooks
+
+Forward test-mode Stripe webhook events to the local handler:
+
+```bash
+stripe listen --forward-to localhost:3000/api/webhooks/billing
+```
+
+Copy the printed `whsec_...` signing secret into `STRIPE_WEBHOOK_SECRET` in `.env.local`.
 
 ## Documentation
 
