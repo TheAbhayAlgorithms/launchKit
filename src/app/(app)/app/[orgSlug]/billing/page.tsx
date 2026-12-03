@@ -1,8 +1,10 @@
 import { hasPermission } from "@/features/organizations/permissions";
 import { getOrgBySlugForUser } from "@/features/organizations/queries";
 import { getOrganizationBillingState } from "@/features/billing/queries";
+import { getUsageSummary } from "@/features/billing/usage";
 import { PLAN_CATALOG, type PlanKey } from "@/features/billing/plans";
 import { BillingManagement } from "@/features/billing/components/billing-management";
+import { UsageMeters } from "@/features/billing/components/usage-meters";
 
 export default async function OrgBillingPage({
   params,
@@ -11,8 +13,13 @@ export default async function OrgBillingPage({
 }) {
   const { orgSlug } = await params;
   const ctx = await getOrgBySlugForUser(orgSlug);
-  const { subscription, seatsUsed, hasCustomer, trialDaysLeft, invoices } =
-    await getOrganizationBillingState(ctx.organization.id);
+  const [
+    { subscription, seatsUsed, hasCustomer, trialDaysLeft, invoices },
+    meters,
+  ] = await Promise.all([
+    getOrganizationBillingState(ctx.organization.id),
+    getUsageSummary(ctx.organization.id),
+  ]);
 
   const currentPlanKey = (subscription?.planKey ?? "free") as PlanKey;
   const plan = PLAN_CATALOG[currentPlanKey] ?? PLAN_CATALOG.free;
@@ -61,6 +68,8 @@ export default async function OrgBillingPage({
           </div>
         </div>
       </section>
+
+      <UsageMeters meters={meters} />
 
       <BillingManagement
         organizationId={ctx.organization.id}
