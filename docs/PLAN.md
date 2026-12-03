@@ -49,17 +49,17 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
   - Playwright covers sign-up, verify, sign-in, reset, and 2FA.
   - Protected routes reject anonymous requests on the server.
 
-## Module 4: Teams and Roles
+## Module 4: Teams and Roles ✅ (Completed)
 
 - **Dependencies**: Module 3
 - **Tasks**:
-  - Enable Better Auth `organization` plugin.
-  - Build onboarding org creation (`/onboarding`), unique slug validation, org switcher, and `/app/[orgSlug]` layout.
-  - Implement email invitations with role, accept, decline, resend, revoke, and expiry (`/invite/[token]`).
-  - Build member list, role change, remove member, leave organization, ownership transfer, and delete organization (typed confirmation).
-  - Implement single permission matrix + `requirePermission(orgId, permission)` used by every action/query.
-  - Implement `writeAudit()` helper called on every membership change.
-  - Enforce edge cases: last owner cannot leave/be demoted; invites work only for invited verified email; removed members lose access on next request; admins cannot modify owners.
+  - [x] Enable Better Auth `organization` plugin with invitation emails.
+  - [x] Build onboarding org creation (`/onboarding`), unique slug validation, org switcher, and `/app/[orgSlug]` layout.
+  - [x] Implement email invitations with role, accept, decline, resend, revoke, and expiry (`/invite/[id]`).
+  - [x] Build member list, role change, remove member, leave organization, ownership transfer, and delete organization (typed confirmation).
+  - [x] Implement single permission matrix + `requirePermission(orgId, permission)` used by every action/query.
+  - [x] Implement `writeAudit()` helper called on every membership/organization change.
+  - [x] Enforce edge cases: last owner cannot leave/be demoted; invites work only for invited verified email; removed members lose access on next request; admins cannot modify owners.
 - **Acceptance Criteria**:
   - Unit/integration tests cover every role against every permission, plus cross-tenant attempts.
 

@@ -120,7 +120,16 @@ function createAuth() {
         },
       }),
       admin(),
-      organization(),
+      organization({
+        async sendInvitationEmail(data) {
+          const inviteUrl = `${baseUrl}/invite/${data.id}`;
+          await sendEmail({
+            to: data.email,
+            subject: `You're invited to join ${data.organization.name} on LaunchKit`,
+            text: `${data.inviter.user.name} invited you to join ${data.organization.name} as ${data.role}. Accept or decline here: ${inviteUrl}`,
+          });
+        },
+      }),
       nextCookies(),
     ],
   });
