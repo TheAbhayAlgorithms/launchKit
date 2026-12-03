@@ -24,6 +24,9 @@ export async function checkRateLimit(
   const now = new Date();
   const nextReset = new Date(now.getTime() + config.windowMs);
 
+  const nowIso = now.toISOString();
+  const nextResetIso = nextReset.toISOString();
+
   const [row] = await db
     .insert(rateLimits)
     .values({
@@ -35,11 +38,11 @@ export async function checkRateLimit(
       target: rateLimits.key,
       set: {
         count: sql`CASE
-          WHEN ${rateLimits.windowResetAt} <= ${now} THEN 1
+          WHEN ${rateLimits.windowResetAt} <= ${nowIso}::timestamptz THEN 1
           ELSE ${rateLimits.count} + 1
         END`,
         windowResetAt: sql`CASE
-          WHEN ${rateLimits.windowResetAt} <= ${now} THEN ${nextReset}
+          WHEN ${rateLimits.windowResetAt} <= ${nowIso}::timestamptz THEN ${nextResetIso}::timestamptz
           ELSE ${rateLimits.windowResetAt}
         END`,
       },

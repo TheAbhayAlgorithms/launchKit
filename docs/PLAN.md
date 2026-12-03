@@ -35,16 +35,16 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
   - Seed script runs twice without errors.
   - Integration test proves Organization A cannot read Organization B's rows.
 
-## Module 3: Authentication
+## Module 3: Authentication ✅ (Completed)
 
 - **Dependencies**: Module 2
 - **Tasks**:
-  - Configure Better Auth (`src/lib/auth.ts`) with email/password + verification, password reset, magic link, Google & GitHub OAuth (safe account linking), TOTP 2FA with backup codes, and passkeys.
-  - Implement `requireUser()` and `requireVerifiedUser()` server helpers.
-  - Implement PostgreSQL-backed `RateLimiter` (`src/lib/rate-limit.ts`) on sign-in, sign-up, reset, and magic link.
-  - Implement minimal `sendEmail()` with console transport for local dev.
-  - Build pages: `/sign-up`, `/sign-in`, `/verify`, `/forgot-password`, `/reset-password`, `/two-factor`, `/app/account/security` (session list with revoke, sign out everywhere, change email/password).
-  - Enforce no account enumeration, secure cookies, single-use expiring tokens, and allow-listed redirect targets.
+  - [x] Configure Better Auth (`src/lib/auth.ts`) with email/password + verification, password reset, magic link, Google & GitHub OAuth (safe account linking), TOTP 2FA with backup codes, and passkeys.
+  - [x] Implement `requireUser()` and `requireVerifiedUser()` server helpers.
+  - [x] Implement PostgreSQL-backed `RateLimiter` (`src/lib/rate-limit.ts`) on sign-in, sign-up, reset, and magic link.
+  - [x] Implement minimal `sendEmail()` with console transport for local dev.
+  - [x] Build pages: `/sign-up`, `/sign-in`, `/verify`, `/forgot-password`, `/reset-password`, `/two-factor`, `/app/account/security` (session list with revoke, sign out everywhere, change email/password).
+  - [x] Enforce no account enumeration, secure cookies, single-use expiring tokens, and allow-listed redirect targets.
 - **Acceptance Criteria**:
   - Playwright covers sign-up, verify, sign-in, reset, and 2FA.
   - Protected routes reject anonymous requests on the server.
