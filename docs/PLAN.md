@@ -101,15 +101,15 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
 - **Acceptance Criteria**:
   - Upgrade, downgrade, cancel, resume, and failed payment are verified with Stripe test cards and test clocks.
 
-## Module 8: Entitlements and Usage
+## Module 8: Entitlements and Usage ✅ (Completed)
 
 - **Dependencies**: Module 7
 - **Tasks**:
-  - Implement `getEntitlements(orgId)` derived from plan catalog, subscription status, and active `entitlement_overrides`.
-  - Implement server-side `requireFeature()` and `checkLimit()`.
-  - Implement atomic SQL usage counters per billing period (`usage_records`) preventing races past limits.
-  - Add usage meters, 80% and 100% warnings, and upgrade prompts in UI.
-  - Add admin entitlement override with expiry and audit entry.
+  - [x] Implement `getEntitlements(orgId)` and `resolveEntitlements()` derived from plan catalog, subscription status, and active `entitlement_overrides`.
+  - [x] Implement server-side `requireFeature()` and `checkLimit()`.
+  - [x] Implement atomic SQL usage counters per billing period (`consumeUsageQuota` on `usage_records`) preventing races past limits.
+  - [x] Add usage meters, 80% and 100% warnings, and upgrade prompts in UI (`UsageMeters`).
+  - [x] Add admin entitlement override (`grantEntitlementOverride`) with expiry and audit entry.
 - **Acceptance Criteria**:
   - Table-driven test covers every plan and status (`trialing`, `active`, `past_due`, `canceled`, `incomplete`).
   - Concurrency test proves parallel requests cannot exceed a limit.
