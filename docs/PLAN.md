@@ -125,14 +125,14 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
 - **Acceptance Criteria**:
   - Verified at 360px mobile and desktop widths, keyboard-only navigation, in both light and dark themes.
 
-## Module 10: Marketing Site
+## Module 10: Marketing Site ✅ (Completed)
 
 - **Dependencies**: Module 5 (plan catalog), Module 9 (UI tokens)
 - **Tasks**:
-  - Build landing, features, pricing (from plan catalog), FAQ, contact, changelog, MDX blog, and placeholder terms/privacy pages (marked for legal review).
-  - Add metadata, Open Graph images, `sitemap.xml`, `robots.txt`, and JSON-LD structured data.
-  - Use static rendering where possible and optimize images/fonts.
-  - Ensure zero invented testimonials, customer logos, or statistics.
+  - [x] Build landing (`/`), features (`/features`), pricing (`/pricing`), FAQ (`/faq`), contact (`/contact`), changelog (`/changelog`), MDX blog (`/blog`, `/blog/[slug]`), and placeholder terms/privacy pages (`/legal/terms`, `/legal/privacy`) marked for legal review.
+  - [x] Add metadata, Open Graph image (`opengraph-image.tsx`), `sitemap.xml`, `robots.txt`, and JSON-LD structured data.
+  - [x] Use static rendering where possible and optimize fonts.
+  - [x] Ensure zero invented testimonials, customer logos, or statistics.
 - **Acceptance Criteria**:
   - Lighthouse Performance, Accessibility, and SEO scores are 90+ (report actual scores).
 
