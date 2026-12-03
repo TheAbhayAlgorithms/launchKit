@@ -32,6 +32,8 @@ vi.mock("@/db", () => ({
 
 import { startCheckoutAction } from "../actions";
 
+const ORG_ID = "11111111-1111-4111-8111-111111111111";
+
 describe("startCheckoutAction authorization & validation", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -47,7 +49,7 @@ describe("startCheckoutAction authorization & validation", () => {
     await expect(
       startCheckoutAction(
         {
-          organizationId: "11111111-1111-1111-1111-111111111111",
+          organizationId: ORG_ID,
           planKey: "pro",
           interval: "month",
         },
@@ -56,14 +58,14 @@ describe("startCheckoutAction authorization & validation", () => {
     ).rejects.toThrow(/billing:manage/);
 
     expect(mockRequirePermission).toHaveBeenCalledWith(
-      "11111111-1111-1111-1111-111111111111",
+      ORG_ID,
       "billing:manage"
     );
   });
 
   it("rejects invalid planKey without hitting BillingProvider", async () => {
     const res = await startCheckoutAction({
-      organizationId: "11111111-1111-1111-1111-111111111111",
+      organizationId: ORG_ID,
       planKey: "enterprise-custom",
       interval: "month",
     });
