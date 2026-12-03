@@ -6,7 +6,8 @@ describe("parseEnv", () => {
     const env = parseEnv({
       NODE_ENV: "development",
       NEXT_PUBLIC_APP_URL: "http://localhost:3000",
-      DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/launchkit",
+      DATABASE_URL: "postgresql://postgres:postgres@localhost:5434/launchkit",
+      BETTER_AUTH_SECRET: "test-secret-with-at-least-32-characters-long",
     });
 
     expect(env.NODE_ENV).toBe("development");
@@ -20,7 +21,7 @@ describe("parseEnv", () => {
         NODE_ENV: "test",
       })
     ).toThrow(
-      /Invalid or missing environment variables:[\s\S]*NEXT_PUBLIC_APP_URL[\s\S]*DATABASE_URL/
+      /Invalid or missing environment variables:[\s\S]*NEXT_PUBLIC_APP_URL[\s\S]*DATABASE_URL[\s\S]*BETTER_AUTH_SECRET/
     );
   });
 
@@ -29,7 +30,8 @@ describe("parseEnv", () => {
       parseEnv({
         NODE_ENV: "test",
         NEXT_PUBLIC_APP_URL: "not-a-url",
-        DATABASE_URL: "postgresql://localhost:5432/db",
+        DATABASE_URL: "postgresql://localhost:5434/db",
+        BETTER_AUTH_SECRET: "test-secret-with-at-least-32-characters-long",
       })
     ).toThrow(/NEXT_PUBLIC_APP_URL/);
   });
