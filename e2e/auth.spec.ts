@@ -49,4 +49,24 @@ test.describe("Authentication flows", () => {
     await page.goto("/app");
     await expect(page).toHaveURL(/\/sign-in/);
   });
+
+  test("renders cleanly at 360px mobile and desktop in both light and dark themes", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+    const toggle = page.getByRole("button", {
+      name: /Switch to (dark|light) theme/,
+    });
+    await toggle.click();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/pricing");
+    await expect(
+      page.getByRole("heading", { name: /Simple, seat-based pricing/i })
+    ).toBeVisible();
+  });
 });

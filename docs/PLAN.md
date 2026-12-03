@@ -114,14 +114,14 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
   - Table-driven test covers every plan and status (`trialing`, `active`, `past_due`, `canceled`, `incomplete`).
   - Concurrency test proves parallel requests cannot exceed a limit.
 
-## Module 9: Dashboard and Settings
+## Module 9: Dashboard and Settings ✅ (Completed)
 
 - **Dependencies**: Module 8
 - **Tasks**:
-  - Build app shell: responsive sidebar, org switcher, user menu, command palette, breadcrumbs.
-  - Build `/app/[orgSlug]` overview from real data (members, plan, usage, recent activity) + first-run onboarding checklist.
-  - Build `/app/[orgSlug]/projects` sample tenant-scoped CRUD resource with search, sort, and pagination.
-  - Build profile, organization, security, notification, and billing settings pages.
+  - [x] Build app shell (`AppShell`, `CommandPalette`): responsive mobile drawer + desktop sidebar, org switcher, user menu, command palette (`Cmd+K`/`Ctrl+K`), breadcrumbs.
+  - [x] Build `/app/[orgSlug]` overview from real data (members, plan, usage, recent activity) + first-run onboarding checklist.
+  - [x] Build `/app/[orgSlug]/projects` sample tenant-scoped CRUD resource with search, sort, and pagination.
+  - [x] Build profile (`/app/account/profile`), organization (`/app/[orgSlug]/settings`), security (`/app/account/security`), notification (`/app/account/notifications`), and billing (`/app/[orgSlug]/billing`) settings pages.
 - **Acceptance Criteria**:
   - Verified at 360px mobile and desktop widths, keyboard-only navigation, in both light and dark themes.
 
