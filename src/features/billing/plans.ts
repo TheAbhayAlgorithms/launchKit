@@ -132,7 +132,7 @@ export const PLAN_CATALOG: Record<PlanKey, PlanDefinition> = {
 export function resolvePlanPriceId(
   planKey: Exclude<PlanKey, "free">,
   interval: BillingInterval,
-  env: NodeJS.ProcessEnv = process.env
+  env: Record<string, string | undefined> = process.env
 ): string {
   const envKey = PLAN_CATALOG[planKey].priceIdEnvKeys[interval];
   if (!envKey) {
