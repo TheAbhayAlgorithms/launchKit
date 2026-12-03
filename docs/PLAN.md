@@ -63,15 +63,15 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
 - **Acceptance Criteria**:
   - Unit/integration tests cover every role against every permission, plus cross-tenant attempts.
 
-## Module 5: Plans and Checkout
+## Module 5: Plans and Checkout ✅ (Completed)
 
 - **Dependencies**: Module 4
 - **Tasks**:
-  - Create typed plan catalog in config (`free`, `pro`, `business` with minor-unit prices, intervals, seat rules, limits, features).
-  - Define `BillingProvider` interface (`customer`, `checkout`, `portal`, `update`, `cancel`, `verifyWebhook`) and implement `StripeBillingProvider` (no Stripe types outside `src/lib/billing/`).
-  - Add idempotent script to create Stripe test products and prices.
-  - Build pricing page with monthly/yearly toggle and Hosted Checkout flow for the active organization (14-day trial once per org).
-  - Enforce: client sends `planKey` only; `billing:manage` required; one provider customer per org; checkout success page waits for webhook-synced state.
+  - [x] Create typed plan catalog in config (`free`, `pro`, `business` with minor-unit prices, intervals, seat rules, limits, features).
+  - [x] Define `BillingProvider` interface (`ensureCustomer`, `createCheckoutSession`, `createPortalSession`, `updateSubscription`, `cancelSubscription`, `fetchSubscription`, `verifyWebhook`) and implement `StripeBillingProvider` (no Stripe types outside `src/lib/billing/`).
+  - [x] Add idempotent script (`pnpm billing:seed`) to create Stripe test products and prices.
+  - [x] Build pricing page (`/pricing`) with monthly/yearly toggle and Hosted Checkout flow for the active organization (14-day trial once per org).
+  - [x] Enforce: client sends `planKey` + `interval` only; `billing:manage` required; one provider customer per org; checkout success page waits for webhook-synced state.
 - **Acceptance Criteria**:
   - Test checkout works end-to-end; duplicate clicks do not create duplicate subscriptions.
 
