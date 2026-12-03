@@ -1,0 +1,16 @@
+---
+title: "Building a Multi-Tenant SaaS Starter with Next.js 16.5 and Drizzle"
+description: "How LaunchKit enforces tenant isolation, RBAC, and webhook-driven billing."
+publishedAt: "2026-12-03"
+author: "LaunchKit Engineering"
+---
+
+LaunchKit is structured around strict multi-tenancy from day one.
+
+## Server-Verified Organization Scope
+
+Every tenant-owned table carries an `organization_id` column, and every server query filters by a server-verified membership rather than trusting client-supplied IDs.
+
+## Provider-Agnostic Billing
+
+Subscriptions run behind a `BillingProvider` interface with webhook signature verification, idempotent event storage, and atomic PostgreSQL usage counters.
