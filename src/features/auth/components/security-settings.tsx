@@ -105,7 +105,7 @@ export function SecuritySettings({
     const { data, error: err } = await authClient.twoFactor.enable({
       password: totpPassword,
     });
-    if (err || !data) {
+    if (err || !data || !("totpURI" in data)) {
       setError(err?.message ?? "Failed to start two-factor setup.");
       return;
     }
