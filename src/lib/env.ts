@@ -61,7 +61,14 @@ export type Env = z.infer<typeof serverEnvSchema>;
  * Throws a descriptive error listing every missing or invalid variable.
  */
 export function parseEnv(rawEnv: NodeJS.ProcessEnv): Env {
-  const parsed = serverEnvSchema.safeParse(rawEnv);
+  const normalizedEnv: NodeJS.ProcessEnv = {
+    ...rawEnv,
+    NEXT_PUBLIC_APP_URL:
+      rawEnv.NEXT_PUBLIC_APP_URL ||
+      (rawEnv.VERCEL_URL ? `https://${rawEnv.VERCEL_URL}` : undefined),
+  };
+
+  const parsed = serverEnvSchema.safeParse(normalizedEnv);
 
   if (!parsed.success) {
     const details = parsed.error.issues
