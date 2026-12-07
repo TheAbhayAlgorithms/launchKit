@@ -178,3 +178,27 @@ export const notificationPreferences = pgTable("notification_preferences", {
     .$onUpdate(() => new Date())
     .notNull(),
 });
+
+export const apiIdempotencyKeys = pgTable(
+  "api_idempotency_keys",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    organizationId: uuid("organization_id")
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    idempotencyKey: text("idempotency_key").notNull(),
+    statusCode: integer("status_code").notNull(),
+    responseBody: jsonb("response_body")
+      .$type<Record<string, unknown>>()
+      .notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    uniqueIndex("api_idempotency_org_key_idx").on(
+      table.organizationId,
+      table.idempotencyKey
+    ),
+  ]
+);

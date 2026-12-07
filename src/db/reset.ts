@@ -27,6 +27,7 @@ async function resetLocalDatabase() {
   const db = getDb();
   await db.execute(sql`
     TRUNCATE TABLE
+      api_idempotency_keys,
       notification_preferences,
       rate_limits,
       job_outbox,

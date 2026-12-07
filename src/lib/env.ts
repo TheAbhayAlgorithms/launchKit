@@ -49,6 +49,7 @@ const serverEnvSchema = z.object({
   CRON_SECRET: z.string().optional(),
   RESEND_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().default("LaunchKit <noreply@launchkit.local>"),
+  ENCRYPTION_KEY: z.string().optional(),
   LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
 });
 
