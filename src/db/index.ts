@@ -13,10 +13,13 @@ const globalForDb = globalThis as unknown as {
 export function getDb() {
   if (!globalForDb.postgresClient) {
     const { DATABASE_URL } = getEnv();
+    const isServerless = process.env.VERCEL === "1";
+    const usesPooler = DATABASE_URL.includes("pooler");
     globalForDb.postgresClient = postgres(DATABASE_URL, {
-      max: 10,
+      max: isServerless ? 3 : 10,
       idle_timeout: 20,
       connect_timeout: 10,
+      prepare: !(isServerless || usesPooler),
     });
   }
 

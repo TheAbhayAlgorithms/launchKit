@@ -12,6 +12,13 @@ import { getEnv } from "./env";
 function createAuth() {
   const env = getEnv();
   const baseUrl = env.BETTER_AUTH_URL ?? env.NEXT_PUBLIC_APP_URL;
+  const trustedOrigins = Array.from(
+    new Set([
+      baseUrl,
+      env.NEXT_PUBLIC_APP_URL,
+      ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+    ])
+  );
 
   const socialProviders: Record<
     string,
@@ -35,6 +42,7 @@ function createAuth() {
   return betterAuth({
     appName: "LaunchKit",
     baseURL: baseUrl,
+    trustedOrigins,
     secret: env.BETTER_AUTH_SECRET,
     database: drizzleAdapter(getDb(), {
       provider: "pg",

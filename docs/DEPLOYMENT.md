@@ -11,6 +11,14 @@
 - Managed PostgreSQL database (e.g., Neon or Supabase) with separate databases/branches for **Preview** and **Production**.
 - Vercel project linked to your Git repository.
 
+### Vercel Project Settings
+
+- **Framework Preset**: Next.js
+- **Node.js Version**: `22.x`
+- **Install Command**: `pnpm install`
+- **Build Command**: `pnpm build` (run `pnpm db:migrate` separately before promoting Production; `next build` does not require a live database connection)
+- **Database Pooling**: Serverless deployments (`VERCEL=1`) or `DATABASE_URL` values containing `pooler` automatically use `max: 3` and `prepare: false` for PgBouncer transaction poolers (Neon/Supabase).
+
 ### Environment Variable Separation
 
 | Variable                | Preview                             | Production                             |
@@ -32,10 +40,12 @@
 
 ## 2. Scheduled Jobs (`vercel.json`)
 
-`vercel.json` configures two cron jobs (Vercel automatically sends `Authorization: Bearer <CRON_SECRET>` when `CRON_SECRET` is set):
+`vercel.json` configures two cron jobs (Vercel Cron sends `GET` requests with `Authorization: Bearer <CRON_SECRET>` when `CRON_SECRET` is set; `POST` is also supported for manual or Docker triggers):
 
-- `POST /api/cron/jobs` (`*/5 * * * *`) — Processes `job_outbox` email retries and signed outgoing webhooks.
-- `POST /api/cron/reconcile` (`0 2 * * *`) — Repairs billing subscription drift and purges expired `audit_logs` per each organization's `auditRetentionDays`.
+- `GET /api/cron/jobs` (`*/5 * * * *`) — Processes `job_outbox` email retries and signed outgoing webhooks.
+- `GET /api/cron/reconcile` (`0 2 * * *`) — Repairs billing subscription drift and purges expired `audit_logs` per each organization's `auditRetentionDays`.
+
+> **Vercel Hobby plan note**: Vercel Hobby limits cron jobs to once per day. If deploying on Hobby, change `*/5 * * * *` in `vercel.json` to a daily expression (e.g. `0 1 * * *`) or trigger `POST /api/cron/jobs` from an external scheduler.
 
 For Docker/self-hosted deployments, invoke both endpoints from your host cron or scheduler with `Authorization: Bearer $CRON_SECRET`.
 

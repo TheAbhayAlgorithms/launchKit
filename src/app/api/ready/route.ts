@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 import { getDb, type Database } from "@/db";
 import { captureException } from "@/lib/error-tracking";
 
+export const dynamic = "force-dynamic";
+
 export async function checkReadiness(dbOverride?: Database) {
   try {
     const db = dbOverride ?? getDb();

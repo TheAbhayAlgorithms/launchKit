@@ -5,6 +5,8 @@ import { getEnv } from "@/lib/env";
 import { reconcileBillingDrift } from "@/features/billing/webhooks";
 import { purgeExpiredAuditLogs } from "@/features/audit-log/retention";
 
+export const dynamic = "force-dynamic";
+
 function isAuthorizedCron(authHeader: string | null, secret: string): boolean {
   if (!authHeader?.startsWith("Bearer ")) {
     return false;
@@ -15,7 +17,7 @@ function isAuthorizedCron(authHeader: string | null, secret: string): boolean {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
-export async function POST(req: NextRequest) {
+async function handleCronReconcile(req: NextRequest) {
   const env = getEnv();
   if (!env.CRON_SECRET) {
     return NextResponse.json(
@@ -37,4 +39,15 @@ export async function POST(req: NextRequest) {
     billing: billingSummary,
     auditRetention: retentionSummary,
   });
+}
+
+/**
+ * Vercel Cron triggers GET; manual/external schedulers may use GET or POST.
+ */
+export async function GET(req: NextRequest) {
+  return handleCronReconcile(req);
+}
+
+export async function POST(req: NextRequest) {
+  return handleCronReconcile(req);
 }

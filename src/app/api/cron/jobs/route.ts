@@ -4,6 +4,8 @@ import { getEnv } from "@/lib/env";
 import { processEmailOutboxJobs } from "@/features/notifications/outbox";
 import { processOutgoingWebhookJobs } from "@/features/api-keys/webhooks";
 
+export const dynamic = "force-dynamic";
+
 function isAuthorizedCron(authHeader: string | null, secret: string): boolean {
   if (!authHeader?.startsWith("Bearer ")) {
     return false;
@@ -14,7 +16,7 @@ function isAuthorizedCron(authHeader: string | null, secret: string): boolean {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
-export async function POST(req: NextRequest) {
+async function handleCronJobs(req: NextRequest) {
   const env = getEnv();
   if (!env.CRON_SECRET) {
     return NextResponse.json(
@@ -36,4 +38,15 @@ export async function POST(req: NextRequest) {
     email: emailSummary,
     webhooks: webhookSummary,
   });
+}
+
+/**
+ * Vercel Cron triggers GET; manual/external schedulers may use GET or POST.
+ */
+export async function GET(req: NextRequest) {
+  return handleCronJobs(req);
+}
+
+export async function POST(req: NextRequest) {
+  return handleCronJobs(req);
 }
