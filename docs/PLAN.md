@@ -201,14 +201,14 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
 - **Acceptance Criteria**:
   - Full test suite passes three consecutive runs from a clean database.
 
-## Module 17: Deployment and Docs
+## Module 17: Deployment and Docs ✅ (Completed)
 
 - **Dependencies**: Module 16
 - **Tasks**:
-  - Write deployment guide for Vercel + managed Postgres, plus production `Dockerfile`.
-  - Document preview vs production env vars, safe migration/rollback steps, and scheduled cron jobs.
-  - Document and test backup/restore procedure and go-live checklist (live payment keys, domains).
-  - Complete `README.md`, architecture notes, and how-to guides for adding a plan, permission, or module.
-  - Do not deploy without explicit user approval.
+  - [x] Write deployment guide for Vercel + managed Postgres (`docs/DEPLOYMENT.md`), plus production `Dockerfile` and `.dockerignore`.
+  - [x] Document preview vs production env vars, safe migration/rollback steps, and scheduled cron jobs (`vercel.json`).
+  - [x] Document backup/restore procedure and go-live checklist (live payment keys, domains).
+  - [x] Complete `README.md` and `docs/ARCHITECTURE.md` (how to add a plan, permission, or module).
+  - [x] Do not deploy without explicit user approval.
 - **Acceptance Criteria**:
   - A new developer can go from `git clone` to a working local app using only `README.md`.

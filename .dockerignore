@@ -1,0 +1,12 @@
+.git
+.github
+.husky
+.next
+node_modules
+coverage
+test-results
+playwright-report
+.env
+.env*.local
+*.log
+.DS_Store
