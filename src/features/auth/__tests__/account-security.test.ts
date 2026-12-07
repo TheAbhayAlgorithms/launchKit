@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import nextConfig from "../../../next.config";
+import nextConfig from "../../../../next.config";
 
 const mockRequireVerifiedUser = vi.fn();
 vi.mock("@/lib/auth-guards", () => ({
