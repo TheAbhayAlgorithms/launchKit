@@ -164,3 +164,17 @@ export const rateLimits = pgTable("rate_limits", {
   count: integer("count").notNull().default(0),
   windowResetAt: timestamp("window_reset_at", { withTimezone: true }).notNull(),
 });
+
+export const notificationPreferences = pgTable("notification_preferences", {
+  userId: uuid("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  billingAlerts: boolean("billing_alerts").notNull().default(true),
+  securityAlerts: boolean("security_alerts").notNull().default(true),
+  teamInvites: boolean("team_invites").notNull().default(true),
+  productUpdates: boolean("product_updates").notNull().default(false),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .$onUpdate(() => new Date())
+    .notNull(),
+});

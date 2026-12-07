@@ -47,6 +47,8 @@ const serverEnvSchema = z.object({
   STRIPE_BUSINESS_MONTHLY_PRICE_ID: z.string().optional(),
   STRIPE_BUSINESS_YEARLY_PRICE_ID: z.string().optional(),
   CRON_SECRET: z.string().optional(),
+  RESEND_API_KEY: z.string().optional(),
+  EMAIL_FROM: z.string().default("LaunchKit <noreply@launchkit.local>"),
   LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
 });
 

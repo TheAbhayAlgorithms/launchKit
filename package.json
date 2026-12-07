@@ -32,6 +32,8 @@
   "dependencies": {
     "@better-auth/passkey": "^1.7.29",
     "@hookform/resolvers": "^7.0.10",
+    "@react-email/components": "^1.0.12",
+    "@react-email/render": "^2.3.1",
     "better-auth": "^1.7.29",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -45,6 +47,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.92.0",
+    "resend": "^6.42.0",
     "stripe": "^23.2.0",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"

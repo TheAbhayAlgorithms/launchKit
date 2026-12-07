@@ -136,14 +136,14 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
 - **Acceptance Criteria**:
   - Lighthouse Performance, Accessibility, and SEO scores are 90+ (report actual scores).
 
-## Module 11: Emails and Notifications
+## Module 11: Emails and Notifications ✅ (Completed)
 
 - **Dependencies**: Module 3, Module 6
 - **Tasks**:
-  - Build React Email templates: `verify`, `reset`, `magic-link`, `invite`, `welcome`, `trial-ending`, `payment-succeeded`, `payment-failed`, `plan-changed`, `security-alert`.
-  - Configure Resend transport (production), console transport (local), and local preview script.
-  - Route email sending through `job_outbox` with retries and idempotency keys (`/api/cron/jobs`).
-  - Build in-app notification center with read state and user notification preferences.
+  - [x] Build React Email templates (`verify`, `reset`, `magic-link`, `invite`, `welcome`, `trial-ending`, `payment-succeeded`, `payment-failed`, `plan-changed`, `security-alert`).
+  - [x] Configure Resend transport (production), console transport (local), and dev preview route (`/api/dev/email-preview`).
+  - [x] Route email sending through `job_outbox` with exponential backoff retries and idempotency keys (`/api/cron/jobs`).
+  - [x] Build in-app notification center (`/app/account/notifications`) with read state and user notification preferences.
 - **Acceptance Criteria**:
   - Every email template renders in a unit test.
   - Email provider outage never breaks sign-up or webhook processing.

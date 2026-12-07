@@ -5,7 +5,7 @@ import { admin, magicLink, organization, twoFactor } from "better-auth/plugins";
 import { passkey } from "@better-auth/passkey";
 import { getDb } from "@/db";
 import * as schema from "@/db/schema";
-import { sendEmail } from "./email";
+import { sendEmail, sendTemplateEmail } from "./email";
 import { getEnv } from "./env";
 
 function createAuth() {
@@ -64,10 +64,9 @@ function createAuth() {
       requireEmailVerification: true,
       minPasswordLength: 8,
       async sendResetPassword({ user, url }) {
-        await sendEmail({
-          to: user.email,
-          subject: "Reset your LaunchKit password",
-          text: `Reset your password using this single-use link: ${url}`,
+        await sendTemplateEmail(user.email, {
+          template: "reset",
+          props: { name: user.name, url },
         });
       },
     },
@@ -75,10 +74,9 @@ function createAuth() {
       sendOnSignUp: true,
       autoSignInAfterVerification: true,
       async sendVerificationEmail({ user, url }) {
-        await sendEmail({
-          to: user.email,
-          subject: "Verify your LaunchKit email",
-          text: `Verify your email address by visiting: ${url}`,
+        await sendTemplateEmail(user.email, {
+          template: "verify",
+          props: { name: user.name, url },
         });
       },
     },
@@ -112,10 +110,9 @@ function createAuth() {
       }),
       magicLink({
         async sendMagicLink({ email, url }) {
-          await sendEmail({
-            to: email,
-            subject: "Your LaunchKit sign-in link",
-            text: `Sign in to LaunchKit with this single-use link: ${url}`,
+          await sendTemplateEmail(email, {
+            template: "magic-link",
+            props: { url },
           });
         },
       }),
@@ -123,10 +120,14 @@ function createAuth() {
       organization({
         async sendInvitationEmail(data) {
           const inviteUrl = `${baseUrl}/invite/${data.id}`;
-          await sendEmail({
-            to: data.email,
-            subject: `You're invited to join ${data.organization.name} on LaunchKit`,
-            text: `${data.inviter.user.name} invited you to join ${data.organization.name} as ${data.role}. Accept or decline here: ${inviteUrl}`,
+          await sendTemplateEmail(data.email, {
+            template: "invite",
+            props: {
+              inviterName: data.inviter.user.name,
+              organizationName: data.organization.name,
+              role: data.role,
+              url: inviteUrl,
+            },
           });
         },
       }),
