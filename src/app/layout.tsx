@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
-import { getEnv } from "@/lib/env";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,10 +27,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  if (process.env.NEXT_PHASE !== "phase-production-build") {
-    getEnv();
-  }
-
   return (
     <html lang="en" suppressHydrationWarning>
       <body
