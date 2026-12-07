@@ -3,6 +3,7 @@ import { requireVerifiedUser } from "@/lib/auth-guards";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { ProfileForm } from "@/features/auth/components/profile-form";
+import { AccountDataControls } from "@/features/auth/components/account-data-controls";
 
 export default async function ProfileSettingsPage() {
   const session = await requireVerifiedUser();

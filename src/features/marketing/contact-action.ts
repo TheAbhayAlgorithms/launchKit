@@ -1,8 +1,10 @@
 "use server";
 
+import { headers } from "next/headers";
 import { z } from "zod";
 import { sendEmail } from "@/lib/email";
 import { logger } from "@/lib/logger";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Name is required").max(100),
@@ -22,6 +24,28 @@ export async function submitContactAction(
     return {
       ok: false,
       error: parsed.error.issues[0]?.message ?? "Invalid contact submission.",
+    };
+  }
+
+  let ip = "unknown";
+  try {
+    const hdrs = await headers();
+    ip =
+      hdrs.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+      hdrs.get("x-real-ip") ??
+      "unknown";
+  } catch {
+    // Outside request context
+  }
+
+  const rl = await checkRateLimit(`contact:${ip}`, {
+    maxRequests: 5,
+    windowMs: 10 * 60_000,
+  });
+  if (!rl.allowed) {
+    return {
+      ok: false,
+      error: "Too many contact requests. Please try again later.",
     };
   }
 
