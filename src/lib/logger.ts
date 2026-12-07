@@ -1,3 +1,5 @@
+import { AsyncLocalStorage } from "node:async_hooks";
+
 type LogLevel = "debug" | "info" | "warn" | "error";
 
 const LEVEL_PRIORITY: Record<LogLevel, number> = {
@@ -11,6 +13,22 @@ const SENSITIVE_KEY_PATTERN =
   /^(password|pass|secret|token|apiKey|api_key|authorization|cookie|set-cookie|credit_card|cvv|database_url)$/i;
 
 const REDACTED = "[REDACTED]";
+
+const requestContextStorage = new AsyncLocalStorage<{ requestId: string }>();
+
+/**
+ * Runs an async callback with a bound `requestId` included in all structured logs.
+ */
+export function withRequestId<T>(requestId: string, fn: () => T): T {
+  return requestContextStorage.run({ requestId }, fn);
+}
+
+/**
+ * Returns the active requestId from AsyncLocalStorage, if any.
+ */
+export function getCurrentRequestId(): string | undefined {
+  return requestContextStorage.getStore()?.requestId;
+}
 
 /**
  * Recursively redacts sensitive keys from log metadata objects.
@@ -73,9 +91,11 @@ function writeLog(
     return;
   }
 
+  const requestId = getCurrentRequestId();
   const payload = {
     timestamp: new Date().toISOString(),
     level,
+    ...(requestId ? { requestId } : {}),
     message,
     ...(meta ? { meta: redactSensitive(meta) } : {}),
   };
