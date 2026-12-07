@@ -159,13 +159,13 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
 - **Acceptance Criteria**:
   - Tests prove non-admins receive `404` on every admin route and action; every mutation writes an audit entry.
 
-## Module 13: API Keys and Public API
+## Module 13: API Keys and Public API ✅ (Completed)
 
 - **Dependencies**: Module 8, Module 9
 - **Tasks**:
-  - Build organization API key management (scopes, expiry, rotation, last-used time, recognizable prefix, SHA-256 hash storage, secret shown once).
-  - Build `/api/v1/projects` REST endpoints with Zod validation, cursor pagination, consistent error format, per-key rate limits, idempotency keys, and `/api/v1/openapi.json`.
-  - Build signed outgoing webhooks via `job_outbox` with retries and SSRF protection.
+  - [x] Build organization API key management (scopes, expiry, rotation, last-used time, `lk_live_` prefix, SHA-256 hash storage, secret shown once).
+  - [x] Build `/api/v1/projects` and `/api/v1/projects/[id]` REST endpoints with Zod validation, cursor pagination, consistent errors, per-key rate limits, idempotency keys, and `/api/v1/openapi.json`.
+  - [x] Build signed outgoing webhooks via `job_outbox` with retries and SSRF protection (`validateWebhookUrl`).
 - **Acceptance Criteria**:
   - Tests cover revoked, expired, wrong scope, wrong tenant, and rate-limited requests.
 
