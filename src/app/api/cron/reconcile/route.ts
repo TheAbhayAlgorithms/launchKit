@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getBillingProvider } from "@/lib/billing";
 import { getEnv } from "@/lib/env";
 import { reconcileBillingDrift } from "@/features/billing/webhooks";
+import { purgeExpiredAuditLogs } from "@/features/audit-log/retention";
 
 function isAuthorizedCron(authHeader: string | null, secret: string): boolean {
   if (!authHeader?.startsWith("Bearer ")) {
@@ -27,6 +28,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const summary = await reconcileBillingDrift(getBillingProvider());
-  return NextResponse.json({ ok: true, ...summary });
+  const [billingSummary, retentionSummary] = await Promise.all([
+    reconcileBillingDrift(getBillingProvider()),
+    purgeExpiredAuditLogs(),
+  ]);
+  return NextResponse.json({
+    ok: true,
+    billing: billingSummary,
+    auditRetention: retentionSummary,
+  });
 }

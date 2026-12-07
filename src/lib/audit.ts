@@ -11,32 +11,46 @@ export interface WriteAuditInput {
   metadata?: Record<string, unknown>;
 }
 
-const REDACTED_KEYS = new Set([
-  "password",
-  "secret",
-  "token",
-  "apiKey",
-  "api_key",
-  "authorization",
-  "cookie",
-]);
+const SENSITIVE_KEY_PATTERN =
+  /^(password|pass|secret|token|apiKey|api_key|authorization|cookie|keyHash|key_hash|secretEncrypted|secret_encrypted|rawKey|raw_key)$/i;
 
-function sanitizeMetadata(
-  metadata?: Record<string, unknown>
-): Record<string, unknown> | undefined {
-  if (!metadata) {
-    return undefined;
+/**
+ * Recursively redacts sensitive keys from audit metadata before persistence.
+ */
+export function sanitizeAuditMetadata(
+  value: unknown,
+  seen = new WeakSet<object>()
+): unknown {
+  if (value === null || value === undefined) {
+    return value;
   }
 
-  const sanitized: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(metadata)) {
-    sanitized[key] = REDACTED_KEYS.has(key) ? "[REDACTED]" : value;
+  if (Array.isArray(value)) {
+    return value.map((item) => sanitizeAuditMetadata(item, seen));
   }
-  return sanitized;
+
+  if (typeof value === "object") {
+    if (seen.has(value)) {
+      return "[Circular]";
+    }
+    seen.add(value);
+
+    const sanitized: Record<string, unknown> = {};
+    for (const [key, entry] of Object.entries(value)) {
+      sanitized[key] = SENSITIVE_KEY_PATTERN.test(key)
+        ? "[REDACTED]"
+        : sanitizeAuditMetadata(entry, seen);
+    }
+    return sanitized;
+  }
+
+  return value;
 }
 
 /**
  * Appends an immutable audit log record. Never stores secrets or tokens.
+ * Note: The application intentionally provides no update or delete path for audit logs
+ * apart from the scheduled retention cleanup job.
  */
 export async function writeAudit(input: WriteAuditInput): Promise<void> {
   const db = getDb();
@@ -51,8 +65,12 @@ export async function writeAudit(input: WriteAuditInput): Promise<void> {
       : hdrs.get("x-real-ip");
     userAgent = hdrs.get("user-agent");
   } catch {
-    // Outside request context (e.g. unit/integration tests or background jobs)
+    // Outside request context
   }
+
+  const metadata = input.metadata
+    ? (sanitizeAuditMetadata(input.metadata) as Record<string, unknown>)
+    : null;
 
   await db.insert(auditLogs).values({
     organizationId: input.organizationId ?? null,
@@ -62,6 +80,6 @@ export async function writeAudit(input: WriteAuditInput): Promise<void> {
     targetId: input.targetId ?? null,
     ipAddress,
     userAgent,
-    metadata: sanitizeMetadata(input.metadata) ?? null,
+    metadata,
   });
 }

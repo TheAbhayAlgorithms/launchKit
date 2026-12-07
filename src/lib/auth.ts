@@ -5,6 +5,7 @@ import { admin, magicLink, organization, twoFactor } from "better-auth/plugins";
 import { passkey } from "@better-auth/passkey";
 import { getDb } from "@/db";
 import * as schema from "@/db/schema";
+import { writeAudit } from "./audit";
 import { sendEmail, sendTemplateEmail } from "./email";
 import { getEnv } from "./env";
 
@@ -96,6 +97,35 @@ function createAuth() {
       accountLinking: {
         enabled: true,
         trustedProviders: ["google", "github"],
+      },
+    },
+    databaseHooks: {
+      user: {
+        create: {
+          after: async (user) => {
+            await writeAudit({
+              actorId: user.id,
+              action: "auth.user_signed_up",
+              targetType: "user",
+              targetId: user.id,
+            });
+          },
+        },
+      },
+      session: {
+        create: {
+          after: async (session) => {
+            await writeAudit({
+              organizationId:
+                (session as { activeOrganizationId?: string | null })
+                  .activeOrganizationId ?? null,
+              actorId: session.userId,
+              action: "auth.session_created",
+              targetType: "session",
+              targetId: session.id,
+            });
+          },
+        },
       },
     },
     socialProviders,
