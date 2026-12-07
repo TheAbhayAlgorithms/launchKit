@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { getEnv } from "@/lib/env";
 import { processEmailOutboxJobs } from "@/features/notifications/outbox";
+import { processOutgoingWebhookJobs } from "@/features/api-keys/webhooks";
 
 function isAuthorizedCron(authHeader: string | null, secret: string): boolean {
   if (!authHeader?.startsWith("Bearer ")) {
@@ -26,6 +27,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const emailSummary = await processEmailOutboxJobs();
-  return NextResponse.json({ ok: true, email: emailSummary });
+  const [emailSummary, webhookSummary] = await Promise.all([
+    processEmailOutboxJobs(),
+    processOutgoingWebhookJobs(),
+  ]);
+  return NextResponse.json({
+    ok: true,
+    email: emailSummary,
+    webhooks: webhookSummary,
+  });
 }
