@@ -148,14 +148,14 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
   - Every email template renders in a unit test.
   - Email provider outage never breaks sign-up or webhook processing.
 
-## Module 12: Admin Panel
+## Module 12: Admin Panel ✅ (Completed)
 
 - **Dependencies**: Module 8, Module 11
 - **Tasks**:
-  - Enforce platform `admin` role + mandatory 2FA on `(admin)` routes and actions (return `404` for non-admins).
-  - Build user and organization search, subscription/webhook event viewers, ban/unban, session revocation, webhook replay, and entitlement override UI.
-  - Implement user impersonation with visible banner, time limit, mandatory reason, and audit entry.
-  - Build metrics dashboard: signups, active subscriptions, MRR per currency, churn.
+  - [x] Enforce platform `admin` role + mandatory 2FA on `(admin)` routes and actions (return `404` for non-admins via `requirePlatformAdmin`).
+  - [x] Build user and organization search, subscription/webhook event viewers, ban/unban, session revocation, webhook replay, and entitlement override UI.
+  - [x] Implement user impersonation with visible `ImpersonationBanner`, 1-hour time limit, mandatory reason, and audit entry.
+  - [x] Build metrics dashboard: signups, active subscriptions, MRR per currency, churn.
 - **Acceptance Criteria**:
   - Tests prove non-admins receive `404` on every admin route and action; every mutation writes an audit entry.
 
