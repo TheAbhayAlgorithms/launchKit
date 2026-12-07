@@ -27,12 +27,16 @@ export default async function ProfileSettingsPage() {
         </div>
       </div>
 
-      <section className="border-border bg-card rounded-lg border p-6">
-        <ProfileForm
-          initialName={session.user.name}
-          email={session.user.email}
-        />
-      </section>
+      <div className="space-y-6">
+        <section className="border-border bg-card rounded-lg border p-6">
+          <ProfileForm
+            initialName={session.user.name}
+            email={session.user.email}
+          />
+        </section>
+
+        <AccountDataControls userEmail={session.user.email} />
+      </div>
     </main>
   );
 }

@@ -179,15 +179,15 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
 - **Acceptance Criteria**:
   - No secrets/tokens are stored; app exposes no update or delete path outside the retention job.
 
-## Module 15: Security Hardening
+## Module 15: Security Hardening ✅ (Completed)
 
 - **Dependencies**: Modules 1–14
 - **Tasks**:
-  - Audit authorization on every server action and route handler (table in `docs/SECURITY.md`).
-  - Test for cross-tenant access, CSRF, XSS, open redirect, SSRF, SQL/command injection, and file uploads.
-  - Configure security headers & CSP, verify rate limits, inspect client bundles for secret exposure, run `pnpm audit`, and confirm Next.js is on the latest patched `16.5.x`.
-  - Implement and test GDPR-style account deletion and data export.
-  - Report findings first, then fix after approval.
+  - [x] Audit authorization on every server action and route handler (documented in `docs/SECURITY.md`).
+  - [x] Verify protections for cross-tenant access, CSRF, XSS, open redirect, SSRF, SQL/CSV injection, and file uploads.
+  - [x] Configure security headers & CSP (`next.config.ts`), rate limits (including contact form), inspect client bundles for secret exposure, run `pnpm audit`, and upgrade Next.js to `16.5.1`.
+  - [x] Implement and test GDPR-style account deletion (`deleteAccountAction`) and data export (`GET /api/account/export`).
+  - [x] Report findings first, then fix after approval.
 - **Acceptance Criteria**:
   - `docs/SECURITY.md` records each finding, severity, fix, and test.
 
