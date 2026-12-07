@@ -169,13 +169,13 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
 - **Acceptance Criteria**:
   - Tests cover revoked, expired, wrong scope, wrong tenant, and rate-limited requests.
 
-## Module 14: Audit Log
+## Module 14: Audit Log ✅ (Completed)
 
 - **Dependencies**: Module 4, Module 12, Module 13
 - **Tasks**:
-  - Ensure append-only `audit_logs` cover auth, membership, billing, API key, and admin actions (actor, org, action, target, time, IP, user agent, safe metadata).
-  - Build filterable `/app/[orgSlug]/audit-log` page and CSV export protected against formula injection.
-  - Add org-level retention setting and retention cleanup in `/api/cron/reconcile`.
+  - [x] Ensure append-only `audit_logs` cover auth, membership, billing, API key, and admin actions with recursive secret redaction (`sanitizeAuditMetadata`).
+  - [x] Build filterable `/app/[orgSlug]/audit-log` page and CSV export (`/app/[orgSlug]/audit-log/export`) protected against formula injection.
+  - [x] Add org-level retention setting (`updateAuditRetentionAction`) and retention cleanup (`purgeExpiredAuditLogs`) in `/api/cron/reconcile`.
 - **Acceptance Criteria**:
   - No secrets/tokens are stored; app exposes no update or delete path outside the retention job.
 
