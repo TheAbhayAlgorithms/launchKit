@@ -49,6 +49,7 @@ export function AppShell({
     { label: "Projects", href: `${base}/projects` },
     { label: "Team", href: `${base}/team` },
     { label: "Billing", href: `${base}/billing` },
+    { label: "API Keys", href: `${base}/api-keys` },
     { label: "Settings", href: `${base}/settings` },
   ];
 
