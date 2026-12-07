@@ -41,6 +41,10 @@ export default async function OrgWorkspaceLayout({
       : `Payment past due. Update your payment method${sub.gracePeriodEnd ? ` before ${sub.gracePeriodEnd.toLocaleDateString()}` : ""} to avoid restricted access.`;
   }
 
+  const impersonation = ctx.session.impersonatedBy
+    ? { expiresAt: ctx.session.expiresAt.toISOString() }
+    : null;
+
   return (
     <AppShell
       orgSlug={ctx.organization.slug}
@@ -49,6 +53,7 @@ export default async function OrgWorkspaceLayout({
       organizations={userOrgs}
       userEmail={ctx.user.email}
       pastDueMessage={pastDueMessage}
+      impersonation={impersonation}
     >
       {children}
     </AppShell>

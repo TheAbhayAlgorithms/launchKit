@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { CommandPalette } from "@/components/command-palette";
+import { ImpersonationBanner } from "@/components/impersonation-banner";
 import { OrgSwitcher } from "@/features/organizations/components/org-switcher";
 import { authClient } from "@/lib/auth-client";
 
@@ -24,6 +25,7 @@ interface AppShellProps {
   organizations: OrgOption[];
   userEmail: string;
   pastDueMessage: string | null;
+  impersonation?: { expiresAt: string } | null;
   children: React.ReactNode;
 }
 
@@ -34,6 +36,7 @@ export function AppShell({
   organizations,
   userEmail,
   pastDueMessage,
+  impersonation,
   children,
 }: AppShellProps) {
   const pathname = usePathname();
@@ -189,6 +192,13 @@ export function AppShell({
             </div>
           </div>
         </header>
+
+        {impersonation ? (
+          <ImpersonationBanner
+            userEmail={userEmail}
+            expiresAt={impersonation.expiresAt}
+          />
+        ) : null}
 
         {pastDueMessage ? (
           <div
