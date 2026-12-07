@@ -42,9 +42,10 @@ export function getSafeRedirectUrl(
  * Redirects to /sign-in if no valid session exists.
  */
 export async function requireUser() {
+  const reqHeaders = await headers();
   const auth = getAuth();
   const session = await auth.api.getSession({
-    headers: await headers(),
+    headers: reqHeaders,
   });
 
   if (!session?.user || !session?.session) {

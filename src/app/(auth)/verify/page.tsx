@@ -6,8 +6,9 @@ import { AuthShell } from "@/features/auth/components/auth-shell";
 import { Button } from "@/components/ui/button";
 
 export default async function VerifyEmailPage() {
+  const reqHeaders = await headers();
   const auth = getAuth();
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await auth.api.getSession({ headers: reqHeaders });
 
   if (session?.user?.emailVerified) {
     redirect("/app");

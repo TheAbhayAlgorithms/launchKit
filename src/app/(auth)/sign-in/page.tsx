@@ -11,8 +11,9 @@ export default async function SignInPage({
 }: {
   searchParams: Promise<{ redirect?: string }>;
 }) {
+  const reqHeaders = await headers();
   const auth = getAuth();
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await auth.api.getSession({ headers: reqHeaders });
   const params = await searchParams;
   const redirectTo = getSafeRedirectUrl(params.redirect);
 

@@ -17,9 +17,10 @@ export class AdminNotFoundError extends Error {
  * In action/test context (`throwError = true`), throws AdminNotFoundError (status 404).
  */
 export async function requirePlatformAdmin(options?: { throwError?: boolean }) {
+  const reqHeaders = await headers();
   const auth = getAuth();
   const session = await auth.api.getSession({
-    headers: await headers(),
+    headers: reqHeaders,
   });
 
   const isValidAdmin =
