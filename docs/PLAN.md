@@ -191,13 +191,13 @@ Build one module at a time, in order. Before starting each module, run `/plan`, 
 - **Acceptance Criteria**:
   - `docs/SECURITY.md` records each finding, severity, fix, and test.
 
-## Module 16: Testing and Observability
+## Module 16: Testing and Observability ✅ (Completed)
 
 - **Dependencies**: Module 15
 - **Tasks**:
-  - Fill gaps in unit, integration (real Postgres), and Playwright E2E tests (full flow: sign up -> create org -> invite -> accept -> upgrade -> downgrade -> cancel).
-  - Add error tracking hook, structured logs with request IDs, `/api/health`, and `/api/ready`.
-  - Document alerts for webhook failures and email failures.
+  - [x] Fill gaps in unit, integration (real Postgres), and Playwright E2E tests (`e2e/saas-lifecycle.spec.ts`, `src/app/api/__tests__/health.test.ts`).
+  - [x] Add error tracking hook (`src/lib/error-tracking.ts`), structured logs with request IDs (`withRequestId` + `src/proxy.ts`), `/api/health`, and `/api/ready`.
+  - [x] Document alerts for webhook failures and email failures in `docs/ALERTS.md`.
 - **Acceptance Criteria**:
   - Full test suite passes three consecutive runs from a clean database.
 
