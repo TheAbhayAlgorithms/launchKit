@@ -57,10 +57,10 @@ In **Supabase Dashboard → Project Settings → Database** (or **Connect**):
 
 `vercel.json` configures two cron jobs (Vercel Cron sends `GET` requests with `Authorization: Bearer <CRON_SECRET>` when `CRON_SECRET` is set; `POST` is also supported for manual or Docker triggers):
 
-- `GET /api/cron/jobs` (`*/5 * * * *`) — Processes `job_outbox` email retries and signed outgoing webhooks.
+- `GET /api/cron/jobs` (`0 1 * * *`) — Processes `job_outbox` email retries and signed outgoing webhooks.
 - `GET /api/cron/reconcile` (`0 2 * * *`) — Repairs billing subscription drift and purges expired `audit_logs` per each organization's `auditRetentionDays`.
 
-> **Vercel Hobby plan note**: Vercel Hobby limits cron jobs to once per day. If deploying on Hobby, change `*/5 * * * *` in `vercel.json` to a daily expression (e.g. `0 1 * * *`) or trigger `POST /api/cron/jobs` from an external scheduler.
+> **Vercel Hobby vs. Pro**: `vercel.json` defaults to daily schedules (`0 1 * * *` and `0 2 * * *`) so it deploys cleanly on Vercel Hobby. On Vercel Pro/Enterprise, you can change `/api/cron/jobs` to `*/5 * * * *` for 5-minute outbox retries.
 
 For Docker/self-hosted deployments, invoke both endpoints from your host cron or scheduler with `Authorization: Bearer $CRON_SECRET`.
 

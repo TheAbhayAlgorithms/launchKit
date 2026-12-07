@@ -156,9 +156,8 @@ LaunchKit is pre-configured for **Vercel** + **Supabase PostgreSQL**:
      DIRECT_URL="postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres" pnpm db:migrate
      ```
 2. **Import the repository in Vercel** (Node.js `22.x`, Install: `pnpm install`, Build: `pnpm build`) and configure environment variables (`NEXT_PUBLIC_APP_URL`, `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `DATABASE_URL`, `CRON_SECRET`, `ENCRYPTION_KEY`, `RESEND_API_KEY`, `EMAIL_FROM`, and Stripe keys).
-3. **Check `vercel.json` cron schedules**:
-   - `vercel.json` triggers `GET /api/cron/jobs` (`*/5 * * * *`) and `GET /api/cron/reconcile` (`0 2 * * *`).
-   - If deploying on a **Vercel Hobby** plan, change `*/5 * * * *` to a daily schedule (e.g. `0 1 * * *`), as Hobby only permits once-daily crons.
+3. **Cron schedules (`vercel.json`)**:
+   - `vercel.json` triggers `GET /api/cron/jobs` (`0 1 * * *`) and `GET /api/cron/reconcile` (`0 2 * * *`), which is compatible with both **Vercel Hobby** and **Pro** plans. On Vercel Pro/Enterprise, you can tighten `/api/cron/jobs` to `*/5 * * * *` for 5-minute retries.
 
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the complete preview/production environment matrix, backup/restore procedure, Docker instructions, and go-live checklist.
 
