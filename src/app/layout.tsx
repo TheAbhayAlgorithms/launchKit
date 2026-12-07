@@ -28,7 +28,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  getEnv();
+  if (process.env.NEXT_PHASE !== "phase-production-build") {
+    getEnv();
+  }
 
   return (
     <html lang="en" suppressHydrationWarning>
