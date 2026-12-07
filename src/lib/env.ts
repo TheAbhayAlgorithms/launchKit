@@ -14,6 +14,7 @@ const serverEnvSchema = z.object({
       1,
       "DATABASE_URL is required (e.g. postgresql://postgres:postgres@localhost:5434/launchkit)"
     ),
+  DIRECT_URL: z.string().optional(),
   BETTER_AUTH_SECRET: z
     .string()
     .min(

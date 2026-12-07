@@ -8,8 +8,23 @@
 
 ### Prerequisites
 
-- Managed PostgreSQL database (e.g., Neon or Supabase) with separate databases/branches for **Preview** and **Production**.
+- **Supabase PostgreSQL** (recommended) or another managed Postgres with separate projects/databases for **Preview** and **Production**.
 - Vercel project linked to your Git repository.
+
+### Supabase Database Configuration
+
+In **Supabase Dashboard → Project Settings → Database** (or **Connect**):
+
+1. **`DATABASE_URL` (Runtime on Vercel)** — Use the **Transaction Pooler** URI (port `6543`, host `*.pooler.supabase.com`):
+   ```text
+   postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:6543/postgres?pgbouncer=true
+   ```
+   `src/db/index.ts` automatically disables prepared statements (`prepare: false`), enforces `ssl: "require"`, and caps per-instance pool size (`max: 3`) for serverless + Supabase pooler compatibility.
+2. **`DIRECT_URL` (Migrations & Backups)** — Use the **Session Pooler** URI (port `5432`, host `*.pooler.supabase.com`, IPv4-compatible) or Direct URI:
+   ```text
+   postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres
+   ```
+   `drizzle.config.ts` automatically prefers `DIRECT_URL` over `DATABASE_URL` when running `pnpm db:migrate` (avoid running migrations over port `6543` transaction pooling).
 
 ### Vercel Project Settings
 
